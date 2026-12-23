@@ -1,457 +1,613 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f4ee">
-  <link rel="icon" href="data:,">
-  <title>Jay’s Meal Picker</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #1f2c27;
-      --muted: #777d75;
-      --paper: #fffefa;
-      --canvas: #f6f4ee;
-      --green: #26483d;
-      --green-dark: #1c382f;
-      --accent: #c76143;
-      --accent-dark: #a94e34;
-      --line: #e7e5dc;
-    }
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f4ee" />
+    <link rel="icon" href="data:," />
+    <title>Jay’s Meal Picker</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1f2c27;
+        --muted: #777d75;
+        --paper: #fffefa;
+        --canvas: #f6f4ee;
+        --green: #26483d;
+        --green-dark: #1c382f;
+        --accent: #c76143;
+        --accent-dark: #a94e34;
+        --line: #e7e5dc;
+      }
 
-    * { box-sizing: border-box; }
+      * {
+        box-sizing: border-box;
+      }
 
-    body {
-      min-height: 100vh;
-      margin: 0;
-      padding: 0 28px;
-      background: var(--canvas);
-      color: var(--ink);
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
+      body {
+        min-height: 100vh;
+        margin: 0;
+        padding: 0 28px;
+        background: var(--canvas);
+        color: var(--ink);
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
 
-    .page-shell {
-      width: min(100%, 1120px);
-      min-height: 100vh;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-    }
+      .page-shell {
+        width: min(100%, 1120px);
+        min-height: 100vh;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+      }
 
-    .site-header {
-      min-height: 94px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-    }
+      .site-header {
+        min-height: 94px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      color: inherit;
-      text-decoration: none;
-    }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: inherit;
+        text-decoration: none;
+      }
 
-    .brand-mark {
-      width: 40px;
-      height: 40px;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: var(--green);
-      color: #fffefa;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-    }
+      .brand-mark {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: var(--green);
+        color: #fffefa;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+      }
 
-    .brand-copy {
-      display: grid;
-      gap: 3px;
-    }
+      .brand-copy {
+        display: grid;
+        gap: 3px;
+      }
 
-    .brand-copy strong {
-      font-size: .92rem;
-      letter-spacing: -.02em;
-    }
+      .brand-copy strong {
+        font-size: 0.92rem;
+        letter-spacing: -0.02em;
+      }
 
-    .brand-copy span,
-    .header-note {
-      color: var(--muted);
-      font-size: .68rem;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
+      .brand-copy span,
+      .header-note {
+        color: var(--muted);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
 
-    .header-note { letter-spacing: .08em; }
+      .header-note {
+        letter-spacing: 0.08em;
+      }
 
-    .layout {
-      flex: 1;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(360px, .82fr);
-      align-items: center;
-      gap: clamp(48px, 9vw, 120px);
-      padding: 78px 0 100px;
-    }
-
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 24px;
-      color: var(--green);
-      font-size: .72rem;
-      font-weight: 800;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::before {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      content: "";
-    }
-
-    h1 {
-      max-width: 600px;
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(3.2rem, 7vw, 5.7rem);
-      font-weight: 400;
-      letter-spacing: -.065em;
-      line-height: .98;
-    }
-
-    h1 span {
-      display: block;
-      color: var(--green);
-    }
-
-    .intro {
-      max-width: 420px;
-      margin: 25px 0 0;
-      color: var(--muted);
-      font-size: 1.05rem;
-      line-height: 1.75;
-    }
-
-    .picker-card {
-      position: relative;
-      overflow: hidden;
-      padding: clamp(26px, 4vw, 38px);
-      border: 1px solid rgba(255, 255, 255, .12);
-      border-radius: 24px;
-      background:
-        radial-gradient(ellipse at 100% 0, rgba(255, 255, 255, .08), transparent 42%),
-        var(--green);
-      box-shadow: 0 24px 55px rgba(35, 57, 48, .16);
-      color: var(--paper);
-    }
-
-    .filter {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-
-    label {
-      color: rgba(255, 254, 250, .82);
-      font-size: .78rem;
-      font-weight: 700;
-    }
-
-    select {
-      width: 100%;
-      min-height: 54px;
-      padding: 0 16px;
-      border: 1px solid rgba(31, 44, 39, .1);
-      border-radius: 11px;
-      background: var(--paper);
-      color: var(--ink);
-      font: inherit;
-      cursor: pointer;
-    }
-
-    select:focus-visible,
-    button:focus-visible {
-      outline: 3px solid #e8bc78;
-      outline-offset: 3px;
-    }
-
-    .result {
-      min-height: 176px;
-      display: grid;
-      align-content: center;
-      gap: 13px;
-      padding: 25px;
-      border: 1px solid rgba(31, 44, 39, .06);
-      border-radius: 14px;
-      background: var(--paper);
-      color: var(--ink);
-    }
-
-    .result-label {
-      margin: 0;
-      color: var(--green);
-      font-size: .68rem;
-      font-weight: 800;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    #meal {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.7rem, 3vw, 2.15rem);
-      letter-spacing: -.035em;
-      line-height: 1.16;
-    }
-
-    button {
-      width: 100%;
-      min-height: 56px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 17px;
-      border: 0;
-      border-radius: 11px;
-      background: var(--accent);
-      color: #fffefa;
-      cursor: pointer;
-      font: inherit;
-      font-weight: 750;
-      transition: background .18s ease, transform .18s ease;
-    }
-
-    button:hover { background: var(--accent-dark); }
-    button:active { transform: translateY(1px); }
-
-    .count {
-      margin: 16px 0 0;
-      color: rgba(255, 254, 250, .7);
-      font-size: .78rem;
-      text-align: center;
-    }
-
-    @media (max-width: 760px) {
-      body { padding: 0 20px; }
       .layout {
-        grid-template-columns: 1fr;
-        align-items: start;
-        gap: 32px;
-        padding: 42px 0 56px;
+        flex: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(360px, 0.82fr);
+        align-items: center;
+        gap: clamp(48px, 9vw, 120px);
+        padding: 78px 0 100px;
       }
-      h1 { font-size: clamp(2.7rem, 8vw, 4rem); }
-      .intro { margin-top: 16px; }
-      .picker-card { width: min(100%, 520px); }
-    }
 
-    @media (max-width: 480px) {
-      body { padding: 0 16px; }
-      .site-header { min-height: 68px; }
-      .brand { gap: 9px; }
-      .brand-mark { width: 36px; height: 36px; border-radius: 10px; }
-      .brand-copy strong { font-size: .84rem; }
-      .brand-copy span { font-size: .58rem; }
-      .header-note { display: none; }
-      .layout { gap: 25px; padding: 32px 0 42px; }
-      .eyebrow { margin-bottom: 14px; font-size: .64rem; letter-spacing: .11em; }
-      h1 { font-size: clamp(2.4rem, 10vw, 3rem); }
-      .intro { max-width: 36ch; margin-top: 14px; font-size: .92rem; line-height: 1.55; }
-      .picker-card { width: 100%; padding: 20px 16px; border-radius: 18px; }
-      .filter { gap: 8px; margin-bottom: 16px; }
-      select { min-height: 52px; }
-      .result { min-height: 140px; gap: 10px; padding: 18px; }
-      #meal { font-size: clamp(1.45rem, 6.6vw, 1.8rem); }
-      button { min-height: 54px; margin-top: 14px; }
-      .count { margin-top: 12px; }
-    }
-
-    @media (max-width: 360px) {
-      body { padding: 0 14px; }
-      .layout { gap: 22px; }
-      .picker-card { padding: 18px 14px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 24px;
+        color: var(--green);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
       }
-    }
-  </style>
-</head>
-<body>
-  <div class="page-shell">
-    <header class="site-header">
-      <a class="brand" href="#" aria-label="Jay’s Meal Picker home">
-        <span class="brand-mark" aria-hidden="true">J</span>
-        <span class="brand-copy">
-          <strong>Jay’s Meal Picker</strong>
-          <span>Meal planning, made easier</span>
-        </span>
-      </a>
-      <span class="header-note">Good food, no second guessing.</span>
-    </header>
 
-    <main class="layout">
-      <section class="welcome" aria-labelledby="page-title">
-        <p class="eyebrow">A little help with your next meal</p>
-        <h1 id="page-title">Jay’s Meal <span>Picker</span></h1>
-        <p class="intro">Choose lunch or dinner, filter by protein, and find something good to eat.</p>
-      </section>
+      .eyebrow::before {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        content: "";
+      }
 
-      <section class="picker-card" aria-label="Meal picker">
-        <div class="filter">
-          <label for="meal-type">Choose a meal</label>
-          <select id="meal-type">
-            <option value="dinner">Dinner</option>
-            <option value="lunch">Lunch</option>
-          </select>
-        </div>
+      h1 {
+        max-width: 600px;
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(3.2rem, 7vw, 5.7rem);
+        font-weight: 400;
+        letter-spacing: -0.065em;
+        line-height: 0.98;
+      }
 
-        <div class="filter">
-          <label for="protein">Filter by protein</label>
-          <select id="protein">
-            <option value="all">All proteins</option>
-            <option value="chicken">Chicken</option>
-            <option value="beef">Beef</option>
-            <option value="pork">Pork</option>
-            <option value="fish">Fish</option>
-            <option value="duck">Duck</option>
-          </select>
-        </div>
+      h1 span {
+        display: block;
+        color: var(--green);
+      }
 
-        <section class="result" aria-live="polite" aria-atomic="true">
-          <p class="result-label" id="pick-label">Tonight’s pick</p>
-          <p id="meal">Ready when you are</p>
+      .intro {
+        max-width: 420px;
+        margin: 25px 0 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.75;
+      }
+
+      .picker-card {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(26px, 4vw, 38px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 24px;
+        background:
+          radial-gradient(
+            ellipse at 100% 0,
+            rgba(255, 255, 255, 0.08),
+            transparent 42%
+          ),
+          var(--green);
+        box-shadow: 0 24px 55px rgba(35, 57, 48, 0.16);
+        color: var(--paper);
+      }
+
+      .filter {
+        display: grid;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+
+      label {
+        color: rgba(255, 254, 250, 0.82);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      select {
+        width: 100%;
+        min-height: 54px;
+        padding: 0 16px;
+        border: 1px solid rgba(31, 44, 39, 0.1);
+        border-radius: 11px;
+        background: var(--paper);
+        color: var(--ink);
+        font: inherit;
+        cursor: pointer;
+      }
+
+      select:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #e8bc78;
+        outline-offset: 3px;
+      }
+
+      .result {
+        min-height: 176px;
+        display: grid;
+        align-content: center;
+        gap: 13px;
+        padding: 25px;
+        border: 1px solid rgba(31, 44, 39, 0.06);
+        border-radius: 14px;
+        background: var(--paper);
+        color: var(--ink);
+      }
+
+      .result-label {
+        margin: 0;
+        color: var(--green);
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      #meal {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.7rem, 3vw, 2.15rem);
+        letter-spacing: -0.035em;
+        line-height: 1.16;
+      }
+
+      button {
+        width: 100%;
+        min-height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 17px;
+        border: 0;
+        border-radius: 11px;
+        background: var(--accent);
+        color: #fffefa;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 750;
+        transition:
+          background 0.18s ease,
+          transform 0.18s ease;
+      }
+
+      button:hover {
+        background: var(--accent-dark);
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+
+      .count {
+        margin: 16px 0 0;
+        color: rgba(255, 254, 250, 0.7);
+        font-size: 0.78rem;
+        text-align: center;
+      }
+
+      @media (max-width: 760px) {
+        body {
+          padding: 0 20px;
+        }
+        .layout {
+          grid-template-columns: 1fr;
+          align-items: start;
+          gap: 32px;
+          padding: 42px 0 56px;
+        }
+        h1 {
+          font-size: clamp(2.7rem, 8vw, 4rem);
+        }
+        .intro {
+          margin-top: 16px;
+        }
+        .picker-card {
+          width: min(100%, 520px);
+        }
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding: 0 16px;
+        }
+        .site-header {
+          min-height: 68px;
+        }
+        .brand {
+          gap: 9px;
+        }
+        .brand-mark {
+          width: 36px;
+          height: 36px;
+          border-radius: 10px;
+        }
+        .brand-copy strong {
+          font-size: 0.84rem;
+        }
+        .brand-copy span {
+          font-size: 0.58rem;
+        }
+        .header-note {
+          display: none;
+        }
+        .layout {
+          gap: 25px;
+          padding: 32px 0 42px;
+        }
+        .eyebrow {
+          margin-bottom: 14px;
+          font-size: 0.64rem;
+          letter-spacing: 0.11em;
+        }
+        h1 {
+          font-size: clamp(2.4rem, 10vw, 3rem);
+        }
+        .intro {
+          max-width: 36ch;
+          margin-top: 14px;
+          font-size: 0.92rem;
+          line-height: 1.55;
+        }
+        .picker-card {
+          width: 100%;
+          padding: 20px 16px;
+          border-radius: 18px;
+        }
+        .filter {
+          gap: 8px;
+          margin-bottom: 16px;
+        }
+        select {
+          min-height: 52px;
+        }
+        .result {
+          min-height: 140px;
+          gap: 10px;
+          padding: 18px;
+        }
+        #meal {
+          font-size: clamp(1.45rem, 6.6vw, 1.8rem);
+        }
+        button {
+          min-height: 54px;
+          margin-top: 14px;
+        }
+        .count {
+          margin-top: 12px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        body {
+          padding: 0 14px;
+        }
+        .layout {
+          gap: 22px;
+        }
+        .picker-card {
+          padding: 18px 14px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="Jay’s Meal Picker home">
+          <span class="brand-mark" aria-hidden="true">J</span>
+          <span class="brand-copy">
+            <strong>Jay’s Meal Picker</strong>
+            <span>Meal planning, made easier</span>
+          </span>
+        </a>
+        <span class="header-note">Good food, no second guessing.</span>
+      </header>
+
+      <main class="layout">
+        <section class="welcome" aria-labelledby="page-title">
+          <h1 id="page-title">Jay’s Meal <span>Picker</span></h1>
+          <p class="intro">
+            Choose your meal and protein to find something good to eat.
+          </p>
         </section>
-        <button id="pick" type="button">Choose my meal</button>
-        <p class="count" id="count"></p>
-      </section>
-    </main>
-  </div>
 
-  <script>
-    const meals = {
-      dinner: {
-        chicken: [
-          "Gyros Bowl", "Katsu Curry", "Korean Chicken, Rice & Broccoli", "Thai Curry",
-          "Bahian Curry", "Indian Curry", "Tavuk Sis", "Nando’s Fakeaway", "Nando’s Pittas",
-          "Nando’s Loaded Fries", "Spice Bag", "Chicken Caprese", "Chicken Parmigiana",
-          "Pizzas", "Chicken Skewers", "Chicken & Prawn Tacos", "Quesadillas",
-          "Nacho Tortilla Melts", "Fajita", "Enchiladas", "Chicken Burritos", "Taco Boats",
-          "Thighs & Rice w/ Fruity Salsa", "One Pan Chicken + Rice", "Paella",
-          "Chicken breast with Pan sauce", "Mexican Chicken Smash Burgers", "Chicken Burger",
-          "Red Pesto Creamy Chicken", "Red Pesto Wrap", "Loaded Potato Bake", "Loaded Fries",
-          "Chicken & Noodles", "Fajita Pasta", "Pasta Bake", "Marry Me Chicken", "Pesto Pasta",
-          "Prosciutto Crème Pasta", "Thyme Chicken", "Slow Cooker Pulled Chicken", "Wings",
-          "Garlic Parm Tenders", "Ceaser Salad"
-        ],
-        beef: [
-          "Lasagna", "Spaghetti Bolognese", "Burgers", "Cajun Mince Wraps", "Pasta & Meatballs",
-          "Creamy Cajun Beef Pasta", "Healthy Spag Bol", "Chilli Con Carne",
-          "Meatball Parmigiana w/ Salad", "Birria", "Folded Crunch Wraps", "Pulled Beef Rolls",
-          "Steak", "Surf and Turf B", "Chipotle Steak, Rice & Broccoli", "Bourginon", "Cottage Pie"
-        ],
-        pork: [
-          "Thai Pork Rice Bowl", "Hot Dogs", "Pulled Pork", "Sausage Jambalaya",
-          "BBQ Sausage Pasta", "Sausage & Mash", "Ribs"
-        ],
-        fish: [
-          "Katsu Burgers", "Fish and Chips", "Fish and Pasta", "Chicken & Prawn Tacos",
-          "Salmon", "Salmon Bahia Curry", "Teriyaki Slamon", "Fishcake", "Paella"
-        ],
-        duck: ["Duck Pancakes", "Duck Breast"]
-      },
-      lunch: {
-        chicken: ["Chopped Chicken Ceaser Bagels", "Chicken Sausage Muffins"],
-        beef: ["Mince & Eggs"],
-        fish: ["Fish Finger Sandwich"],
-        eggs: ["Shakshuka", "Egg Fried Rice", "Eggs on Toast"],
-        vegetarian: ["Baked Beans", "Cheesy Bean Melt"],
-        other: [
-          "Caesar Salad", "Quesadillas", "Loaded Flatbreads", "Loaded Waffles",
-          "Loaded Hashbrown", "Panini"
-        ]
+        <section class="picker-card" aria-label="Meal picker">
+          <div class="filter">
+            <label for="meal-type">Choose a meal</label>
+            <select id="meal-type">
+              <option value="dinner">Dinner</option>
+              <option value="lunch">Lunch</option>
+            </select>
+          </div>
+
+          <div class="filter">
+            <label for="protein">Filter by protein</label>
+            <select id="protein">
+              <option value="all">All proteins</option>
+              <option value="chicken">Chicken</option>
+              <option value="beef">Beef</option>
+              <option value="pork">Pork</option>
+              <option value="fish">Fish</option>
+              <option value="duck">Duck</option>
+            </select>
+          </div>
+
+          <section class="result" aria-live="polite" aria-atomic="true">
+            <p class="result-label" id="pick-label">Tonight’s pick</p>
+            <p id="meal">Ready when you are</p>
+          </section>
+          <button id="pick" type="button">Choose my meal</button>
+          <p class="count" id="count"></p>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const meals = {
+        dinner: {
+          chicken: [
+            "Gyros Bowl",
+            "Katsu Curry",
+            "Korean Chicken, Rice & Broccoli",
+            "Thai Curry",
+            "Bahian Curry",
+            "Indian Curry",
+            "Tavuk Sis",
+            "Nando’s Fakeaway",
+            "Nando’s Pittas",
+            "Nando’s Loaded Fries",
+            "Spice Bag",
+            "Chicken Caprese",
+            "Chicken Parmigiana",
+            "Pizzas",
+            "Chicken Skewers",
+            "Chicken & Prawn Tacos",
+            "Quesadillas",
+            "Nacho Tortilla Melts",
+            "Fajita",
+            "Enchiladas",
+            "Chicken Burritos",
+            "Taco Boats",
+            "Thighs & Rice w/ Fruity Salsa",
+            "One Pan Chicken + Rice",
+            "Paella",
+            "Chicken breast with Pan sauce",
+            "Mexican Chicken Smash Burgers",
+            "Chicken Burger",
+            "Red Pesto Creamy Chicken",
+            "Red Pesto Wrap",
+            "Loaded Potato Bake",
+            "Loaded Fries",
+            "Chicken & Noodles",
+            "Fajita Pasta",
+            "Pasta Bake",
+            "Marry Me Chicken",
+            "Pesto Pasta",
+            "Prosciutto Crème Pasta",
+            "Thyme Chicken",
+            "Slow Cooker Pulled Chicken",
+            "Wings",
+            "Garlic Parm Tenders",
+            "Caesar Salad",
+          ],
+          beef: [
+            "Lasagna",
+            "Spaghetti Bolognese",
+            "Burgers",
+            "Cajun Mince Wraps",
+            "Pasta & Meatballs",
+            "Creamy Cajun Beef Pasta",
+            "Healthy Spag Bol",
+            "Chilli Con Carne",
+            "Meatball Parmigiana w/ Salad",
+            "Birria",
+            "Folded Crunch Wraps",
+            "Pulled Beef Rolls",
+            "Steak",
+            "Surf and Turf B",
+            "Chipotle Steak, Rice & Broccoli",
+            "Bourginon",
+            "Cottage Pie",
+          ],
+          pork: [
+            "Thai Pork Rice Bowl",
+            "Hot Dogs",
+            "Pulled Pork",
+            "Sausage Jambalaya",
+            "BBQ Sausage Pasta",
+            "Sausage & Mash",
+            "Ribs",
+          ],
+          fish: [
+            "Katsu Burgers",
+            "Fish and Chips",
+            "Fish and Pasta",
+            "Chicken & Prawn Tacos",
+            "Salmon",
+            "Salmon Bahia Curry",
+            "Teriyaki Slamon",
+            "Fishcake",
+            "Paella",
+          ],
+          duck: ["Duck Pancakes", "Duck Breast"],
+        },
+        lunch: {
+          chicken: ["Chopped Chicken Caesar Bagels", "Chicken Sausage Muffins"],
+          beef: ["Mince & Eggs"],
+          fish: ["Fish Finger Sandwich"],
+          eggs: ["Shakshuka", "Egg Fried Rice", "Eggs on Toast"],
+          vegetarian: ["Baked Beans", "Cheesy Bean Melt"],
+          other: [
+            "Caesar Salad",
+            "Quesadillas",
+            "Loaded Flatbreads",
+            "Loaded Waffles",
+            "Loaded Hashbrown",
+            "Panini",
+          ],
+        },
+      };
+
+      const proteinLabels = {
+        chicken: "Chicken",
+        beef: "Beef",
+        pork: "Pork",
+        fish: "Fish",
+        duck: "Duck",
+        eggs: "Eggs",
+        vegetarian: "Vegetarian",
+        other: "Other / unspecified",
+      };
+
+      const mealTypeSelect = document.querySelector("#meal-type");
+      const proteinSelect = document.querySelector("#protein");
+      const mealOutput = document.querySelector("#meal");
+      const pickLabel = document.querySelector("#pick-label");
+      const countOutput = document.querySelector("#count");
+      let previousMeal = "";
+
+      function currentMeals() {
+        const selectedMeals = meals[mealTypeSelect.value];
+        const protein = proteinSelect.value;
+        return protein === "all"
+          ? Object.values(selectedMeals).flat()
+          : (selectedMeals[protein] ?? []);
       }
-    };
 
-    const proteinLabels = {
-      chicken: "Chicken",
-      beef: "Beef",
-      pork: "Pork",
-      fish: "Fish",
-      duck: "Duck",
-      eggs: "Eggs",
-      vegetarian: "Vegetarian",
-      other: "Other / unspecified"
-    };
+      function updateProteinOptions() {
+        const selectedProtein = proteinSelect.value;
+        const availableProteins = Object.keys(meals[mealTypeSelect.value]);
+        const options = [new Option("All proteins", "all")];
 
-    const mealTypeSelect = document.querySelector("#meal-type");
-    const proteinSelect = document.querySelector("#protein");
-    const mealOutput = document.querySelector("#meal");
-    const pickLabel = document.querySelector("#pick-label");
-    const countOutput = document.querySelector("#count");
-    let previousMeal = "";
+        for (const protein of availableProteins) {
+          options.push(new Option(proteinLabels[protein], protein));
+        }
 
-    function currentMeals() {
-      const selectedMeals = meals[mealTypeSelect.value];
-      const protein = proteinSelect.value;
-      return protein === "all" ? Object.values(selectedMeals).flat() : selectedMeals[protein] ?? [];
-    }
-
-    function updateProteinOptions() {
-      const selectedProtein = proteinSelect.value;
-      const availableProteins = Object.keys(meals[mealTypeSelect.value]);
-      const options = [new Option("All proteins", "all")];
-
-      for (const protein of availableProteins) {
-        options.push(new Option(proteinLabels[protein], protein));
+        proteinSelect.replaceChildren(...options);
+        proteinSelect.value = availableProteins.includes(selectedProtein)
+          ? selectedProtein
+          : "all";
       }
 
-      proteinSelect.replaceChildren(...options);
-      proteinSelect.value = availableProteins.includes(selectedProtein) ? selectedProtein : "all";
-    }
+      function updateCount() {
+        const count = currentMeals().length;
+        countOutput.textContent = `${count} meal${count === 1 ? "" : "s"} to choose from`;
+      }
 
-    function updateCount() {
-      const count = currentMeals().length;
-      countOutput.textContent = `${count} meal${count === 1 ? "" : "s"} to choose from`;
-    }
+      function resetPick() {
+        previousMeal = "";
+        mealOutput.textContent = "Ready when you are";
+        pickLabel.textContent =
+          mealTypeSelect.value === "lunch"
+            ? "Your lunch pick"
+            : "Tonight’s pick";
+        updateCount();
+      }
 
-    function resetPick() {
-      previousMeal = "";
-      mealOutput.textContent = "Ready when you are";
-      pickLabel.textContent = mealTypeSelect.value === "lunch" ? "Your lunch pick" : "Tonight’s pick";
-      updateCount();
-    }
+      document.querySelector("#pick").addEventListener("click", () => {
+        const options = currentMeals();
+        const choices =
+          options.length > 1
+            ? options.filter((meal) => meal !== previousMeal)
+            : options;
+        const choice = choices[Math.floor(Math.random() * choices.length)];
+        mealOutput.textContent = choice;
+        previousMeal = choice;
+      });
 
-    document.querySelector("#pick").addEventListener("click", () => {
-      const options = currentMeals();
-      const choices = options.length > 1
-        ? options.filter((meal) => meal !== previousMeal)
-        : options;
-      const choice = choices[Math.floor(Math.random() * choices.length)];
-      mealOutput.textContent = choice;
-      previousMeal = choice;
-    });
+      mealTypeSelect.addEventListener("change", () => {
+        updateProteinOptions();
+        resetPick();
+      });
 
-    mealTypeSelect.addEventListener("change", () => {
+      proteinSelect.addEventListener("change", resetPick);
+
       updateProteinOptions();
       resetPick();
-    });
-
-    proteinSelect.addEventListener("change", resetPick);
-
-    updateProteinOptions();
-    resetPick();
-  </script>
-</body>
+    </script>
+  </body>
 </html>
