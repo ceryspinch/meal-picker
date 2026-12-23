@@ -241,27 +241,43 @@
     }
 
     @media (max-width: 760px) {
-      body { padding: 0 22px; }
+      body { padding: 0 20px; }
       .layout {
         grid-template-columns: 1fr;
-        gap: 42px;
-        padding: 58px 0 70px;
+        align-items: start;
+        gap: 32px;
+        padding: 42px 0 56px;
       }
-      h1 { font-size: clamp(3.2rem, 12vw, 5rem); }
-      .intro { margin-top: 18px; }
+      h1 { font-size: clamp(2.7rem, 8vw, 4rem); }
+      .intro { margin-top: 16px; }
       .picker-card { width: min(100%, 520px); }
     }
 
     @media (max-width: 480px) {
-      body { padding: 0 18px; }
-      .site-header { min-height: 78px; }
-      .header-note { max-width: 120px; text-align: right; line-height: 1.5; }
-      .layout { gap: 34px; padding: 48px 0 56px; }
-      .eyebrow { margin-bottom: 18px; }
-      h1 { font-size: clamp(3rem, 15vw, 4rem); }
-      .intro { font-size: .98rem; }
-      .picker-card { padding: 24px 20px; border-radius: 20px; }
-      .result { min-height: 154px; padding: 21px; }
+      body { padding: 0 16px; }
+      .site-header { min-height: 68px; }
+      .brand { gap: 9px; }
+      .brand-mark { width: 36px; height: 36px; border-radius: 10px; }
+      .brand-copy strong { font-size: .84rem; }
+      .brand-copy span { font-size: .58rem; }
+      .header-note { display: none; }
+      .layout { gap: 25px; padding: 32px 0 42px; }
+      .eyebrow { margin-bottom: 14px; font-size: .64rem; letter-spacing: .11em; }
+      h1 { font-size: clamp(2.4rem, 10vw, 3rem); }
+      .intro { max-width: 36ch; margin-top: 14px; font-size: .92rem; line-height: 1.55; }
+      .picker-card { width: 100%; padding: 20px 16px; border-radius: 18px; }
+      .filter { gap: 8px; margin-bottom: 16px; }
+      select { min-height: 52px; }
+      .result { min-height: 140px; gap: 10px; padding: 18px; }
+      #meal { font-size: clamp(1.45rem, 6.6vw, 1.8rem); }
+      button { min-height: 54px; margin-top: 14px; }
+      .count { margin-top: 12px; }
+    }
+
+    @media (max-width: 360px) {
+      body { padding: 0 14px; }
+      .layout { gap: 22px; }
+      .picker-card { padding: 18px 14px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
