@@ -279,7 +279,7 @@
         <span class="brand-mark" aria-hidden="true">J</span>
         <span class="brand-copy">
           <strong>Jay’s Meal Picker</strong>
-          <span>Dinner, made easier</span>
+          <span>Meal planning, made easier</span>
         </span>
       </a>
       <span class="header-note">Good food, no second guessing.</span>
@@ -287,14 +287,22 @@
 
     <main class="layout">
       <section class="welcome" aria-labelledby="page-title">
-        <p class="eyebrow">A little help with dinner</p>
+        <p class="eyebrow">A little help with your next meal</p>
         <h1 id="page-title">Jay’s Meal <span>Picker</span></h1>
-        <p class="intro">Choose a protein, leave the decision to us, and find something good for dinner tonight.</p>
+        <p class="intro">Choose lunch or dinner, filter by protein, and find something good to eat.</p>
       </section>
 
       <section class="picker-card" aria-label="Meal picker">
         <div class="filter">
-          <label for="protein">Choose a protein</label>
+          <label for="meal-type">Choose a meal</label>
+          <select id="meal-type">
+            <option value="dinner">Dinner</option>
+            <option value="lunch">Lunch</option>
+          </select>
+        </div>
+
+        <div class="filter">
+          <label for="protein">Filter by protein</label>
           <select id="protein">
             <option value="all">All proteins</option>
             <option value="chicken">Chicken</option>
@@ -306,7 +314,7 @@
         </div>
 
         <section class="result" aria-live="polite" aria-atomic="true">
-          <p class="result-label">Tonight’s pick</p>
+          <p class="result-label" id="pick-label">Tonight’s pick</p>
           <p id="meal">Ready when you are</p>
         </section>
         <button id="pick" type="button">Choose my meal</button>
@@ -317,49 +325,96 @@
 
   <script>
     const meals = {
-      chicken: [
-        "Gyros Bowl", "Katsu Curry", "Korean Chicken, Rice & Broccoli", "Thai Curry",
-        "Bahian Curry", "Indian Curry", "Tavuk Sis", "Nando’s Fakeaway", "Nando’s Pittas",
-        "Nando’s Loaded Fries", "Spice Bag", "Chicken Caprese", "Chicken Parmigiana",
-        "Pizzas", "Chicken Skewers", "Chicken & Prawn Tacos", "Quesadillas",
-        "Nacho Tortilla Melts", "Fajita", "Enchiladas", "Chicken Burritos", "Taco Boats",
-        "Thighs & Rice w/ Fruity Salsa", "One Pan Chicken + Rice", "Paella",
-        "Chicken breast with Pan sauce", "Mexican Chicken Smash Burgers", "Chicken Burger",
-        "Red Pesto Creamy Chicken", "Red Pesto Wrap", "Loaded Potato Bake", "Loaded Fries",
-        "Chicken & Noodles", "Fajita Pasta", "Pasta Bake", "Marry Me Chicken", "Pesto Pasta",
-        "Prosciutto Crème Pasta", "Thyme Chicken", "Slow Cooker Pulled Chicken", "Wings",
-        "Garlic Parm Tenders", "Ceaser Salad"
-      ],
-      beef: [
-        "Lasagna", "Spaghetti Bolognese", "Burgers", "Cajun Mince Wraps", "Pasta & Meatballs",
-        "Creamy Cajun Beef Pasta", "Healthy Spag Bol", "Chilli Con Carne",
-        "Meatball Parmigiana w/ Salad", "Birria", "Folded Crunch Wraps", "Pulled Beef Rolls",
-        "Steak", "Surf and Turf B", "Chipotle Steak, Rice & Broccoli", "Bourginon", "Cottage Pie"
-      ],
-      pork: [
-        "Thai Pork Rice Bowl", "Hot Dogs", "Pulled Pork", "Sausage Jambalaya",
-        "BBQ Sausage Pasta", "Sausage & Mash", "Ribs"
-      ],
-      fish: [
-        "Katsu Burgers", "Fish and Chips", "Fish and Pasta", "Chicken & Prawn Tacos",
-        "Salmon", "Salmon Bahia Curry", "Teriyaki Slamon", "Fishcake", "Paella"
-      ],
-      duck: ["Duck Pancakes", "Duck Breast"]
+      dinner: {
+        chicken: [
+          "Gyros Bowl", "Katsu Curry", "Korean Chicken, Rice & Broccoli", "Thai Curry",
+          "Bahian Curry", "Indian Curry", "Tavuk Sis", "Nando’s Fakeaway", "Nando’s Pittas",
+          "Nando’s Loaded Fries", "Spice Bag", "Chicken Caprese", "Chicken Parmigiana",
+          "Pizzas", "Chicken Skewers", "Chicken & Prawn Tacos", "Quesadillas",
+          "Nacho Tortilla Melts", "Fajita", "Enchiladas", "Chicken Burritos", "Taco Boats",
+          "Thighs & Rice w/ Fruity Salsa", "One Pan Chicken + Rice", "Paella",
+          "Chicken breast with Pan sauce", "Mexican Chicken Smash Burgers", "Chicken Burger",
+          "Red Pesto Creamy Chicken", "Red Pesto Wrap", "Loaded Potato Bake", "Loaded Fries",
+          "Chicken & Noodles", "Fajita Pasta", "Pasta Bake", "Marry Me Chicken", "Pesto Pasta",
+          "Prosciutto Crème Pasta", "Thyme Chicken", "Slow Cooker Pulled Chicken", "Wings",
+          "Garlic Parm Tenders", "Ceaser Salad"
+        ],
+        beef: [
+          "Lasagna", "Spaghetti Bolognese", "Burgers", "Cajun Mince Wraps", "Pasta & Meatballs",
+          "Creamy Cajun Beef Pasta", "Healthy Spag Bol", "Chilli Con Carne",
+          "Meatball Parmigiana w/ Salad", "Birria", "Folded Crunch Wraps", "Pulled Beef Rolls",
+          "Steak", "Surf and Turf B", "Chipotle Steak, Rice & Broccoli", "Bourginon", "Cottage Pie"
+        ],
+        pork: [
+          "Thai Pork Rice Bowl", "Hot Dogs", "Pulled Pork", "Sausage Jambalaya",
+          "BBQ Sausage Pasta", "Sausage & Mash", "Ribs"
+        ],
+        fish: [
+          "Katsu Burgers", "Fish and Chips", "Fish and Pasta", "Chicken & Prawn Tacos",
+          "Salmon", "Salmon Bahia Curry", "Teriyaki Slamon", "Fishcake", "Paella"
+        ],
+        duck: ["Duck Pancakes", "Duck Breast"]
+      },
+      lunch: {
+        chicken: ["Chopped Chicken Ceaser Bagels", "Chicken Sausage Muffins"],
+        beef: ["Mince & Eggs"],
+        fish: ["Fish Finger Sandwich"],
+        eggs: ["Shakshuka", "Egg Fried Rice", "Eggs on Toast"],
+        vegetarian: ["Baked Beans", "Cheesy Bean Melt"],
+        other: [
+          "Caesar Salad", "Quesadillas", "Loaded Flatbreads", "Loaded Waffles",
+          "Loaded Hashbrown", "Panini"
+        ]
+      }
     };
 
+    const proteinLabels = {
+      chicken: "Chicken",
+      beef: "Beef",
+      pork: "Pork",
+      fish: "Fish",
+      duck: "Duck",
+      eggs: "Eggs",
+      vegetarian: "Vegetarian",
+      other: "Other / unspecified"
+    };
+
+    const mealTypeSelect = document.querySelector("#meal-type");
     const proteinSelect = document.querySelector("#protein");
     const mealOutput = document.querySelector("#meal");
+    const pickLabel = document.querySelector("#pick-label");
     const countOutput = document.querySelector("#count");
     let previousMeal = "";
 
     function currentMeals() {
+      const selectedMeals = meals[mealTypeSelect.value];
       const protein = proteinSelect.value;
-      return protein === "all" ? Object.values(meals).flat() : meals[protein];
+      return protein === "all" ? Object.values(selectedMeals).flat() : selectedMeals[protein] ?? [];
+    }
+
+    function updateProteinOptions() {
+      const selectedProtein = proteinSelect.value;
+      const availableProteins = Object.keys(meals[mealTypeSelect.value]);
+      const options = [new Option("All proteins", "all")];
+
+      for (const protein of availableProteins) {
+        options.push(new Option(proteinLabels[protein], protein));
+      }
+
+      proteinSelect.replaceChildren(...options);
+      proteinSelect.value = availableProteins.includes(selectedProtein) ? selectedProtein : "all";
     }
 
     function updateCount() {
       const count = currentMeals().length;
       countOutput.textContent = `${count} meal${count === 1 ? "" : "s"} to choose from`;
+    }
+
+    function resetPick() {
+      previousMeal = "";
+      mealOutput.textContent = "Ready when you are";
+      pickLabel.textContent = mealTypeSelect.value === "lunch" ? "Your lunch pick" : "Tonight’s pick";
+      updateCount();
     }
 
     document.querySelector("#pick").addEventListener("click", () => {
@@ -372,13 +427,15 @@
       previousMeal = choice;
     });
 
-    proteinSelect.addEventListener("change", () => {
-      previousMeal = "";
-      mealOutput.textContent = "Ready when you are";
-      updateCount();
+    mealTypeSelect.addEventListener("change", () => {
+      updateProteinOptions();
+      resetPick();
     });
 
-    updateCount();
+    proteinSelect.addEventListener("change", resetPick);
+
+    updateProteinOptions();
+    resetPick();
   </script>
 </body>
 </html>
