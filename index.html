@@ -260,6 +260,14 @@
         text-align: center;
       }
 
+      .meal-contact-note {
+        margin: 0;
+        padding: 0 0 24px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        text-align: center;
+      }
+
       @media (max-width: 760px) {
         body {
           padding: 0 20px;
@@ -267,7 +275,7 @@
         .layout {
           grid-template-columns: 1fr;
           align-items: start;
-          gap: 32px;
+          gap: 0;
           padding: 42px 0 56px;
         }
         h1 {
@@ -306,7 +314,7 @@
           display: none;
         }
         .layout {
-          gap: 25px;
+          gap: 0;
           padding: 32px 0 42px;
         }
         .eyebrow {
@@ -357,7 +365,7 @@
           padding: 0 14px;
         }
         .layout {
-          gap: 22px;
+          gap: 0;
         }
         .picker-card {
           padding: 18px 14px;
@@ -424,6 +432,7 @@
           <p class="count" id="count"></p>
         </section>
       </main>
+      <p class="meal-contact-note">To add new meals, contact Cerys Pinch.</p>
     </div>
 
     <script>
